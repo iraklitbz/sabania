@@ -157,7 +157,7 @@ onMounted(() => {
                     <a
                       aria-label="Instagram"
                       class="transition hover:text-neutral-200"
-                      href="https://www.instagram.com/sabania_apartments/"
+                      href="https://www.instagram.com/sabania.eu/"
                       target="_blank"
                       rel="noopener noreferrer"
                     >

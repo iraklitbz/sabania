@@ -188,7 +188,7 @@ async function handleSubmit(fields: { email: string; subject: string; textarea: 
                   <a
                     aria-label="Instagram"
                     class="transition hover:text-neutral-700"
-                    href="https://www.instagram.com/sabania_apartments/"
+                    href="https://www.instagram.com/sabania.eu/"
                     target="_blank"
                     rel="noopener noreferrer"
                   >

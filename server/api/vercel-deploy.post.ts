@@ -2,6 +2,9 @@ import { createHmac } from "crypto";
 
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig(event);
+  if (!config.enableCachePurge) {
+    return { ok: true, skipped: true, reason: "Cache purge disabled" };
+  }
 
   const signature = getHeader(event, "x-vercel-signature");
   const rawBody = await readRawBody(event);

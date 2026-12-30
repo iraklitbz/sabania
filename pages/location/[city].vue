@@ -117,7 +117,7 @@ type NearbyCity = { city: string; slug: string; distanceKm: number; apartments: 
 const nearbyCities = ref<NearbyCity[]>([]);
 
 if (fromParam && toParam && displayedApartments.value.length === 0) {
-  if (!locations().locations.length) await locations().fetchLocations();
+  await locations().fetchLocations();
 
   const { latitude: curLat, longitude: curLng } = locations().location;
 

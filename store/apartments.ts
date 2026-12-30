@@ -11,7 +11,6 @@ export const apartments = defineStore("apartmentsData", {
   state: () => ({
     apartments: [] as ApartmentSabania[],
     apartment: {} as ApartmentSabania,
-    currentSlug: "" as string,
     travelers: 1 as number,
     occupiedDates: [] as Range[],
     selectedRange: "" as string,
@@ -117,10 +116,6 @@ export const apartments = defineStore("apartmentsData", {
       }
     },
     async fetchApartment(slug: string) {
-      if (this.currentSlug === slug && Object.keys(this.apartment).length > 0) {
-        return;
-      }
-      this.currentSlug = slug;
       this.apartment = {} as ApartmentSabania;
       this.occupiedDates = [];
       this.checkIfDataRangeIsEmpty = false;

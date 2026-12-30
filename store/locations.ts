@@ -25,9 +25,7 @@ export const locations = defineStore("locationsData", {
         },
       };
       const data = await apiCall(locationQuery, "data", variables);
-      if (data && data.locations.length) {
-        this.location = data.locations[0];
-      }
+      this.location = data?.locations?.[0] ?? {};
     },
   },
 });

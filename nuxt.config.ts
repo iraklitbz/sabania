@@ -55,6 +55,7 @@ export default defineNuxtConfig({
     url: 'https://www.sabania.eu',
   },
   sitemap: {
+    cacheMaxAgeSeconds: 0,
     sources: ['/api/__sitemap'],
   },
   googleFonts: {
@@ -95,6 +96,7 @@ export default defineNuxtConfig({
     autoImportPath: "./assets/icons/",
   },
   runtimeConfig: {
+    enableCachePurge: false,
     resendApiKey: process.env.RESEND_API_KEY || "",
     vercelWebhookSecret: process.env.VERCEL_WEBHOOK_SECRET || "",
     strapiUrl: process.env.STRAPI_URL || "http://localhost:1337",

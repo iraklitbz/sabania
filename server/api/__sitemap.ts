@@ -7,6 +7,7 @@ export default defineSitemapEventHandler(async (event) => {
 
   const { data } = await $fetch<any>(`${config.strapiUrl}/graphql`, {
     method: 'POST',
+    cache: 'no-store',
     headers,
     body: {
       query: `{

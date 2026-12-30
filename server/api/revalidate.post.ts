@@ -1,27 +1,33 @@
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig(event);
+  if (!config.enableCachePurge) {
+    return { ok: true, skipped: true, reason: "Cache purge disabled" };
+  }
 
+  const revalidateSecret = process.env.NUXT_REVALIDATE_SECRET || process.env.REVALIDATE_SECRET || config.revalidateSecret;
+  const cloudflareApiToken = process.env.NUXT_CLOUDFLARE_API_TOKEN || process.env.CLOUDFLARE_API_TOKEN || config.cloudflareApiToken;
+  const cloudflareZoneId = process.env.NUXT_CLOUDFLARE_ZONE_ID || process.env.CLOUDFLARE_ZONE_ID || config.cloudflareZoneId;
   // Validate webhook secret (header or Bearer token)
   const headerSecret = getHeader(event, "x-webhook-secret");
   const authHeader = getHeader(event, "authorization");
   const bearerSecret = authHeader?.startsWith("Bearer ") ? authHeader.slice(7) : null;
 
-  if (!config.revalidateSecret) {
+  if (!revalidateSecret) {
     throw createError({ statusCode: 500, statusMessage: "REVALIDATE_SECRET is not configured" });
   }
-  if (headerSecret !== config.revalidateSecret && bearerSecret !== config.revalidateSecret) {
+  if (headerSecret !== revalidateSecret && bearerSecret !== revalidateSecret) {
     throw createError({ statusCode: 401, statusMessage: "Invalid webhook secret" });
   }
-  if (!config.cloudflareApiToken || !config.cloudflareZoneId) {
+  if (!cloudflareApiToken || !cloudflareZoneId) {
     throw createError({ statusCode: 500, statusMessage: "CLOUDFLARE_API_TOKEN and CLOUDFLARE_ZONE_ID are required" });
   }
 
   const result = await $fetch<{ success: boolean; errors?: unknown[] }>(
-    `https://api.cloudflare.com/client/v4/zones/${config.cloudflareZoneId}/purge_cache`,
+    `https://api.cloudflare.com/client/v4/zones/${cloudflareZoneId}/purge_cache`,
     {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${config.cloudflareApiToken}`,
+        Authorization: `Bearer ${cloudflareApiToken}`,
         "Content-Type": "application/json",
       },
       body: { purge_everything: true },

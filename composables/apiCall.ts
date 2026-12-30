@@ -12,6 +12,7 @@ export async function apiCall(
 ): Promise<any> {
   const data: DataObject = await $fetch("/api/graphql", {
     method: "POST",
+    cache: "no-store",
     body: { query, variables },
   });
   if (data && returnObject) {
