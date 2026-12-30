@@ -49,7 +49,7 @@ function hanldeClosePhoto() {
               class="overflow-hidden rounded-lg h-44 cursor-pointer group"
             >
               <nuxt-img
-                :src="photo?.url"
+                :src="cloudinaryImageUrl(photo?.url)"
                 :alt="photo?.name"
                 class="object-cover w-full h-full group-hover:scale-105 transition-all ease-in-out duration-300"
                 width="400"
@@ -77,7 +77,7 @@ function hanldeClosePhoto() {
             Schließen
           </button>
           <nuxt-img
-            :src="selectedImage?.url"
+            :src="cloudinaryImageUrl(selectedImage?.url)"
             :alt="selectedImage?.name"
             class="object-cover w-full h-full"
             width="400"

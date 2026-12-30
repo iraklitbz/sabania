@@ -21,7 +21,7 @@ const props = defineProps<{
         <nuxt-img
           :alt="props.data.feature.name"
           class="object-cover w-full h-full rounded-md"
-          :src="props.data.feature.url"
+          :src="cloudinaryImageUrl(props.data.feature.url)"
         />
       </figure>
     </div>

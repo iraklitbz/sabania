@@ -33,7 +33,7 @@ const aptLink = computed(() => {
     <!-- Image -->
     <div class="relative overflow-hidden aspect-[4/3] [transform:translateZ(0)]">
       <nuxt-img
-        :src="props.data.feature.url"
+        :src="cloudinaryImageUrl(props.data.feature.url)"
         :alt="props.data.feature.name"
         class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500 ease-in-out"
         width="600"

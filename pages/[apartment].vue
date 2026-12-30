@@ -21,7 +21,7 @@ useSeoMeta({
     apartments().apartment?.seo?.metaDescription ??
     apartments().apartment?.shortDescription ??
     `${apartments().apartment?.name ?? "Apartment"} in ${apartments().apartment?.address?.city ?? ""} mieten – komfortabel, flexibel und direkt buchbar bei Sabania Apartments.`,
-  ogImage: () => apartments().apartment?.feature?.url ?? undefined,
+  ogImage: () => cloudinaryImageUrl(apartments().apartment?.feature?.url) ?? undefined,
   keywords: () => apartments().apartment?.seo?.keywords ?? undefined,
 });
 
@@ -52,7 +52,7 @@ useHead({
           latitude: apt.address.latitude,
           longitude: apt.address.longitude,
         } : undefined,
-        image: apt.feature?.url ? `${apt.feature.url}` : undefined,
+        image: cloudinaryImageUrl(apt.feature?.url),
       }),
     }, {
       type: 'application/ld+json',
@@ -193,7 +193,7 @@ onMounted(async () => {
                 @click="toggleGallery"
               >
                 <nuxt-img
-                  :src="apartments().apartment?.feature?.url"
+                  :src="cloudinaryImageUrl(apartments().apartment?.feature?.url)"
                   :alt="apartments().apartment?.feature?.name"
                   class="object-cover w-full h-full group-hover:scale-105 transition-all ease-in-out duration-300"
                   width="600"
@@ -210,7 +210,7 @@ onMounted(async () => {
                   @click="toggleGallery"
                 >
                   <nuxt-img
-                    :src="photo?.url"
+                    :src="cloudinaryImageUrl(photo?.url)"
                     :alt="photo?.name"
                     class="object-cover w-full h-full group-hover:scale-105 transition-all ease-in-out duration-300"
                     width="400"

@@ -19,7 +19,7 @@ const props = defineProps<{
     <div class="flex gap-4 items-center">
       <figure class="rounded-2xl overflow-hidden w-28 h-28 shrink-0 shadow-md shadow-saba-primary/15">
         <nuxt-img
-          :src="props.apartment.feature.url"
+          :src="cloudinaryImageUrl(props.apartment.feature.url)"
           :alt="props.apartment.feature.name"
           class="object-cover w-full h-full"
           width="400"
