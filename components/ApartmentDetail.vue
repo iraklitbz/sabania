@@ -5,6 +5,7 @@ import "@vuepic/vue-datepicker/dist/main.css";
 import { apartments } from "~/store/apartments";
 const props = defineProps<{
   data: ApartmentInputSabania;
+  showCalendar: boolean;
 }>();
 const today = new Date();
 const maxDate = new Date();
@@ -107,7 +108,7 @@ onMounted(() => {
       />
     </div>
     <div class="h-px bg-gradient-to-r from-transparent via-saba-primary/20 to-transparent my-8" />
-    <div class="article-calendar">
+    <div v-if="showCalendar" class="article-calendar">
       <h3 class="text-lg mb-5">Wählen Sie das Abfahrtsdatum aus</h3>
       <Datepicker
         v-model="apartments().selectedRange"

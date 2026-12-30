@@ -138,8 +138,8 @@ export const apartments = defineStore("apartmentsData", {
     },
     async fetchApartmentSmoobu(id: string) {
       this.occupiedDates = [];
-      const data = await $fetch<{ bookings: Range[] }>(`/api/availability/${id}`);
-      if (data) {
+      const data = await $fetch<{ bookings: Range[] }>(`/api/availability/${id}`, { retry: 0 });
+      if (this.apartment?.smoobuID === id) {
         this.occupiedDates = data.bookings.map((booking: Range) => ({
           arrival: booking.arrival,
           departure: booking.departure,
@@ -161,7 +161,6 @@ export const apartments = defineStore("apartmentsData", {
       this.selectedRange = "";
       this.checkinDate = "";
       this.checkoutDate = "";
-      this.occupiedDates = [];
       this.travelers = 1;
       this.checkIfDataRangeIsEmpty = false;
     },

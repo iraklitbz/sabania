@@ -74,6 +74,7 @@ if (fromParam && toParam) {
 }
 
 // Filter by availability when dates are provided
+const availabilityError = ref(false);
 const displayedApartments = ref(apartments().apartments);
 
 async function checkAvailability(apts: any[]): Promise<any[]> {
@@ -83,12 +84,13 @@ async function checkAvailability(apts: any[]): Promise<any[]> {
       if (!apt.smoobuID) return { apt, available: true };
       try {
         const data = await $fetch<{ bookings: { arrival: string; departure: string }[] }>(
-          `/api/availability/${apt.smoobuID}`
+          `/api/availability/${apt.smoobuID}`, { retry: 0 }
         );
         const occupied = data?.bookings ?? [];
         const available = !occupied.some((b) => b.arrival <= toParam && b.departure >= fromParam);
         return { apt, available };
       } catch {
+        availabilityError.value = true;
         return { apt, available: true };
       }
     })
@@ -151,7 +153,10 @@ if (fromParam && toParam && displayedApartments.value.length === 0) {
       class="relative max-w-7xl mx-auto p-6 lg:px-8"
     >
       <Breadcumbs :name="locations().location.city" />
-      <p v-if="fromParam && toParam" class="mt-4 text-sm text-saba-primary/60">
+      <p v-if="availabilityError" role="status" class="mt-4">
+        Die Verfügbarkeit konnte nicht für alle Wohnungen geprüft werden.
+      </p>
+      <p v-else-if="fromParam && toParam" class="mt-4 text-sm text-saba-primary/60">
         {{ displayedApartments.length }} {{ displayedApartments.length === 1 ? 'Wohnung verfügbar' : 'Wohnungen verfügbar' }}
         vom {{ new Date(fromParam).toLocaleDateString('de-DE') }} bis {{ new Date(toParam).toLocaleDateString('de-DE') }}
       </p>

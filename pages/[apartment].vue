@@ -156,9 +156,21 @@ function handleMobileSearch() {
   navigateTo("/book/" + apartments().apartment?.slug);
 }
 
-if (apartments().apartment && apartments().apartment?.smoobuID) {
-  await apartments().fetchApartmentSmoobu(apartments().apartment?.smoobuID);
-}
+const availability = ref<"loading" | "ready" | "error">("loading");
+onMounted(async () => {
+  const store = apartments();
+  const id = store.apartment?.smoobuID;
+  if (!id) {
+    availability.value = "error";
+    return;
+  }
+  try {
+    await store.fetchApartmentSmoobu(id);
+    availability.value = "ready";
+  } catch {
+    availability.value = "error";
+  }
+});
 </script>
 
 <template>
@@ -222,11 +234,14 @@ if (apartments().apartment && apartments().apartment?.smoobuID) {
     <section class="max-w-7xl mx-auto p-6 lg:px-8">
       <div class="flex flex-col gap-6 md:gap-12 lg:flex-row relative">
         <div class="lg:w-8/12">
-          <ApartmentDetail :data="apartments().apartment" />
+          <ApartmentDetail :data="apartments().apartment" :show-calendar="availability === 'ready'" />
+          <p v-if="availability === 'error'" role="status" class="my-8">
+            Die Verfügbarkeit kann derzeit nicht geprüft werden. Bitte versuchen Sie es später erneut.
+          </p>
         </div>
         <client-only>
           <AsideDetail
-            v-if="!isMobile"
+            v-if="!isMobile && availability === 'ready'"
             :data="apartments().apartment"
             :occupied-dates="apartments().occupiedDates"
           />
@@ -237,7 +252,7 @@ if (apartments().apartment && apartments().apartment?.smoobuID) {
     <!-- Mobile fixed bottom bar -->
     <client-only>
       <div
-        v-if="isMobile"
+        v-if="isMobile && availability === 'ready'"
         class="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-saba-primary/10 px-6 py-4 shadow-2xl shadow-saba-primary/20"
       >
         <div class="flex items-center justify-between gap-4">
@@ -257,7 +272,7 @@ if (apartments().apartment && apartments().apartment?.smoobuID) {
       <!-- Mobile bottom sheet -->
       <Teleport to="body">
         <transition name="sheet">
-          <div v-if="isMobile && showBookingSheet" class="fixed inset-0 z-50">
+          <div v-if="isMobile && showBookingSheet && availability === 'ready'" class="fixed inset-0 z-50">
             <div class="absolute inset-0 bg-black/50" @click="closeSheet" />
 
             <div class="absolute bottom-0 left-0 right-0 bg-white rounded-t-3xl h-[88vh] flex flex-col overflow-hidden">
